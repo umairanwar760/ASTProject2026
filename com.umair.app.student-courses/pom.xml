@@ -12,14 +12,127 @@
 
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  	<maven.compiler.source>1.8</maven.compiler.source>
+    <maven.compiler.target>1.8</maven.compiler.target>
+    <junit.version>4.13.2</junit.version>
+    <assertj.version>3.17.1</assertj.version>
+    <mockito.version>4.11.0</mockito.version>
+    <jacoco.version>0.8.12</jacoco.version>
+    <pitest.version>1.5.2</pitest.version>
+    <surefire.version>3.5.2</surefire.version>
+    <failsafe.version>3.5.2</failsafe.version>
   </properties>
 
   <dependencies>
     <dependency>
       <groupId>junit</groupId>
       <artifactId>junit</artifactId>
-      <version>3.8.1</version>
+      <version>${junit.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.assertj</groupId>
+      <artifactId>assertj-core</artifactId>
+      <version>${assertj.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.mockito</groupId>
+      <artifactId>mockito-core</artifactId>
+      <version>${mockito.version}</version>
       <scope>test</scope>
     </dependency>
   </dependencies>
+  <build>
+  	<pluginManagement>
+  		<plugins>
+  			<plugin>
+  				<groupId>org.jacoco</groupId>
+  				<artifactId>jacoco-maven-plugin</artifactId>
+  				<version>${jacoco.version}</version>
+  				<executions>
+  					<execution>
+  						<goals>
+  							<goal>prepare-agent</goal>
+  							<goal>report</goal>
+  						</goals>
+  					</execution>
+  					<execution>
+  						<id>jacoco-check</id>
+  						<goals>
+  							<goal>check</goal>
+  						</goals>
+  						<configuration>
+  							<rules>
+  								<rule>
+  									<element>PACKAGE</element>
+  									<limits>
+  										<limit>
+  											<counter>LINE</counter>
+  											<value>COVEREDRATIO</value>
+  											<minimum>0.50</minimum>
+  										</limit>
+  									</limits>
+  								</rule>
+  							</rules>
+  						</configuration>
+  					</execution>	
+  				</executions>
+  			</plugin>
+  			<plugin>
+  				<groupId>org.pitest</groupId>
+  				<artifactId>pitest-maven</artifactId>
+  				<version>${pitest.version}</version>
+  				<configuration>
+  					<targetClasses>
+  						<param>com.umair.app.student-courses.model.*</param>
+  						<param>com.umair.app.student-courses.controller.*</param>
+  					</targetClasses>
+  					<targetTests>
+  						<param>com.umair.app.student_courses.controller.*</param>
+  					</targetTests>
+  					<mutators>
+  						<mutator>DEFAULTS</mutator>
+  					</mutators>
+  					<mutationThreshold>100</mutationThreshold>
+  				</configuration>
+  			</plugin>
+  			<plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>${surefire.version}</version>
+        <configuration>
+          <includes>
+            <include>**/*Test.java</include>
+          </includes>
+          <excludes>
+            <exclude>**/*IT.java</exclude>
+            <exclude>**/*E2E.java</exclude>
+            <exclude>**/*E2ETest.java</exclude>
+          </excludes>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-failsafe-plugin</artifactId>
+        <version>${failsafe.version}</version>
+        <configuration>
+          <includes>
+            <include>**/*IT.java</include>
+            <include>**/*E2E.java</include>
+            <include>**/*E2ETest.java</include>
+          </includes>
+        </configuration>
+        <executions>
+          <execution>
+            <goals>
+              <goal>integration-test</goal>
+              <goal>verify</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+  		</plugins>
+  	</pluginManagement>
+  </build>
 </project>
