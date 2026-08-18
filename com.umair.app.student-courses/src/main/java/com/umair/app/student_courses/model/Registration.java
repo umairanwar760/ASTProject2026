@@ -19,14 +19,28 @@ public class Registration {
     public Course getCourse() {
         return course;
     }
-    
+
     public boolean isDuplicateOf(Registration other) {
         if (other == null) {
             return false;
         }
 
-        return this.student.equals(other.student)
-                && this.course.equals(other.course);
+        return sameStudentAs(other) && sameCourseAs(other);
     }
-	
+
+    private boolean sameStudentAs(Registration other) {
+        return studentId().equals(other.studentId());
+    }
+
+    private boolean sameCourseAs(Registration other) {
+        return courseId().equals(other.courseId());
+    }
+
+    private String studentId() {
+        return student == null || student.getId() == null ? "" : student.getId();
+    }
+
+    private String courseId() {
+        return course == null || course.getId() == null ? "" : course.getId();
+    }
 }
