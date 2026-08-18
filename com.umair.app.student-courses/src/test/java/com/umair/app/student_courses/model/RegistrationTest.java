@@ -32,4 +32,5 @@ public class RegistrationTest {
         assertThat(course.getId()).isEqualTo("c1");
         assertThat(course.getName()).isEqualTo("Mathematics");
     }
+
 }
