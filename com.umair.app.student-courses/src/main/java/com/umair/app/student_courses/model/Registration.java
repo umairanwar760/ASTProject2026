@@ -19,5 +19,14 @@ public class Registration {
     public Course getCourse() {
         return course;
     }
+    
+    public boolean isDuplicateOf(Registration other) {
+        if (other == null) {
+            return false;
+        }
+
+        return this.student.equals(other.student)
+                && this.course.equals(other.course);
+    }
 	
 }
