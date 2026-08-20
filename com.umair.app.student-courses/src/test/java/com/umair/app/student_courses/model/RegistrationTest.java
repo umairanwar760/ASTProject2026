@@ -5,11 +5,18 @@ import static org.assertj.core.api.Assertions.assertThat;
 import org.junit.Test;
 
 public class RegistrationTest {
+	
+	public static final String STUDENT_ID = "s1";
+	public static final String STUDENT_NAME = "ALice";
+	public static final String COURSE_ID_1 = "c1";
+	public static final String COURSE_NAME_1 = "Mathematics";
+	public static final String COURSE_ID_2 = "c2";
+	public static final String COURSE_NAME_2 = "Physics";
 
     @Test
     public void createRegistrationLinkingStudentAndCourse() {
-        Student student = new Student("s1", "Alice");
-        Course course = new Course("c1", "Mathematics");
+        Student student = new Student(STUDENT_ID, STUDENT_NAME);
+        Course course = new Course(COURSE_ID_1, COURSE_NAME_1);
 
         Registration registration = new Registration(student, course);
 
@@ -19,26 +26,26 @@ public class RegistrationTest {
 
     @Test
     public void exposeStudentIdAndName() {
-        Student student = new Student("s1", "Alice");
+        Student student = new Student(STUDENT_ID, STUDENT_NAME);
 
-        assertThat(student.getId()).isEqualTo("s1");
-        assertThat(student.getName()).isEqualTo("Alice");
+        assertThat(student.getId()).isEqualTo(STUDENT_ID);
+        assertThat(student.getName()).isEqualTo(STUDENT_NAME);
     }
 
     @Test
     public void exposeCourseIdAndName() {
-        Course course = new Course("c1", "Mathematics");
+        Course course = new Course(COURSE_ID_1, COURSE_NAME_1);
 
-        assertThat(course.getId()).isEqualTo("c1");
-        assertThat(course.getName()).isEqualTo("Mathematics");
+        assertThat(course.getId()).isEqualTo(COURSE_ID_1);
+        assertThat(course.getName()).isEqualTo(COURSE_NAME_1);
     }
 
     @Test
     public void recognizeDuplicateRegistrationForSameStudentAndCourse() {
-        Student alice = new Student("s1", "Alice");
-        Student sameStudentDifferentInstance = new Student("s1", "Alice");
-        Course mathematics = new Course("c1", "Mathematics");
-        Course sameCourseDifferentInstance = new Course("c1", "Mathematics");
+        Student alice = new Student(STUDENT_ID, STUDENT_NAME);
+        Student sameStudentDifferentInstance = new Student(STUDENT_ID, STUDENT_NAME);
+        Course mathematics = new Course(COURSE_ID_1, COURSE_NAME_1);
+        Course sameCourseDifferentInstance = new Course(COURSE_ID_1, COURSE_NAME_1);
         Registration registration = new Registration(alice, mathematics);
 
         assertThat(registration.isDuplicateOf(new Registration(sameStudentDifferentInstance, sameCourseDifferentInstance))).isTrue();
@@ -46,11 +53,11 @@ public class RegistrationTest {
 
     @Test
     public void shouldNotTreatDifferentCourseAsDuplicateRegistration() {
-        Student student = new Student("s1", "Alice");
-        Student sameStudentDifferentInstance = new Student("s1", "Alice");
-        Course mathematics = new Course("c1", "Mathematics");
-        Course physics = new Course("c2", "Physics");
-        Course sameCourseDifferentInstance = new Course("c2", "Physics");
+    	Student student = new Student(STUDENT_ID, STUDENT_NAME);
+        Student sameStudentDifferentInstance = new Student(STUDENT_ID, STUDENT_NAME);
+        Course mathematics = new Course(COURSE_ID_1, COURSE_NAME_1);
+        Course physics = new Course(COURSE_ID_2, COURSE_NAME_2);
+        Course sameCourseDifferentInstance = new Course(COURSE_ID_2, COURSE_NAME_2);
         Registration registration = new Registration(student, mathematics);
 
         assertThat(registration.isDuplicateOf(new Registration(sameStudentDifferentInstance, sameCourseDifferentInstance))).isFalse();
