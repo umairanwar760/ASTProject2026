@@ -57,10 +57,9 @@ public class RegistrationTest {
         Student sameStudentDifferentInstance = new Student(STUDENT_ID, STUDENT_NAME);
         Course mathematics = new Course(COURSE_ID_1, COURSE_NAME_1);
         Course physics = new Course(COURSE_ID_2, COURSE_NAME_2);
-        Course sameCourseDifferentInstance = new Course(COURSE_ID_2, COURSE_NAME_2);
         Registration registration = new Registration(student, mathematics);
 
-        assertThat(registration.isDuplicateOf(new Registration(sameStudentDifferentInstance, sameCourseDifferentInstance))).isFalse();
+        assertThat(registration.isDuplicateOf(new Registration(sameStudentDifferentInstance, physics))).isFalse();
     }
 
 }

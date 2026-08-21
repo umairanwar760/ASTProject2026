@@ -1,7 +1,5 @@
 package com.umair.app.student_courses.model;
 
-import java.util.function.IntPredicate;
-
 public class Registration {
 
     private final Student student;
