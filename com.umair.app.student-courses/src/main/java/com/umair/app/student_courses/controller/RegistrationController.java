@@ -1,5 +1,7 @@
 package com.umair.app.student_courses.controller;
 
+import java.util.List;
+
 import com.umair.app.student_courses.TransactionManager;
 import com.umair.app.student_courses.model.Course;
 import com.umair.app.student_courses.model.Registration;
@@ -36,5 +38,10 @@ public class RegistrationController {
             return registration;
         });
     }
+
+	public List<Registration> findRegistrationsForStudent(String studentId) {
+		return transactionManager.doInTransaction(registrationRepository ->
+        registrationRepository.findByStudentId(studentId));
+	}
 
 }

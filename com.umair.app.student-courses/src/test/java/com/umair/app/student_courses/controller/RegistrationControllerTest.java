@@ -9,6 +9,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 import com.umair.app.student_courses.model.Course;
@@ -97,7 +98,20 @@ public class RegistrationControllerTest {
     }
     
     @Test
-    public void testListRegistrationsForStudent() {
+    public void testListRegistrationsForStudentWhenNoCourseRegistered() {
+        Registration first = new Registration(student, course);
+        Course course2 = new Course(COURSE_ID_2,COURSE_NAME_2);
+        Registration second = new Registration(student, course2);
+        when(registrationRepository.findByStudentId(STUDENT_ID)).thenReturn(Collections.emptyList());
+
+        List<Registration> registrations = registrationController.findRegistrationsForStudent(STUDENT_ID);
+
+        assertThat(registrations).isEmpty();
+        verify(transactionManager).doInTransaction(any());
+    }
+    
+    @Test
+    public void testListRegistrationsForStudentWhenCourseRegistered() {
         Registration first = new Registration(student, course);
         Course course2 = new Course(COURSE_ID_2,COURSE_NAME_2);
         Registration second = new Registration(student, course2);
