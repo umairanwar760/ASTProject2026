@@ -8,6 +8,8 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import java.util.Arrays;
+import java.util.List;
 
 import com.umair.app.student_courses.model.Course;
 import com.umair.app.student_courses.model.Registration;
@@ -30,6 +32,8 @@ public class RegistrationControllerTest {
 	public static final String STUDENT_NAME = "ALice";
 	public static final String COURSE_ID = "c1";
 	public static final String COURSE_NAME = "Mathematics";
+	public static final String COURSE_ID_2 = "c2";
+	public static final String COURSE_NAME_2 = "Physics";
 
     @Mock
     private StudentRepository studentRepository;
@@ -90,5 +94,18 @@ public class RegistrationControllerTest {
                 .hasMessageContaining("already registered");
 
         verify(registrationRepository, never()).save(any(Registration.class));
+    }
+    
+    @Test
+    public void testListRegistrationsForStudent() {
+        Registration first = new Registration(student, course);
+        Course course2 = new Course(COURSE_ID_2,COURSE_NAME_2);
+        Registration second = new Registration(student, course2);
+        when(registrationRepository.findByStudentId(STUDENT_ID)).thenReturn(Arrays.asList(first, second));
+
+        List<Registration> registrations = registrationController.findRegistrationsForStudent(STUDENT_ID);
+
+        assertThat(registrations).containsExactly(first, second);
+        verify(transactionManager).doInTransaction(any());
     }
 }
