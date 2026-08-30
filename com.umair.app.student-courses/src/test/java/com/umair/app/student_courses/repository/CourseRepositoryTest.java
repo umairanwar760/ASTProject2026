@@ -58,7 +58,8 @@ public class CourseRepositoryTest {
     	Course course = new Course(COURSE_ID, COURSE_NAME);
         courseRepository.save(course);
 
-        assertThat(retrieveAllCourses()).containsExactly(course);
+        assertThat(retrieveAllCourses()).extracting(Course::getId, Course::getName)
+        .containsExactly(tuple(COURSE_ID, COURSE_NAME));
     }
 
     private List<Course> retrieveAllCourses() {
