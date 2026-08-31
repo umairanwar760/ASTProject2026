@@ -6,6 +6,12 @@ public class Registration {
     private final Course course;
 
     public Registration(Student student, Course course) {
+    	if (student == null) {
+            throw new IllegalArgumentException("Registration requires a student");
+        }
+        if (course == null) {
+            throw new IllegalArgumentException("Registration requires a course");
+        }
         this.student = student;
         this.course = course;
     }
@@ -27,18 +33,11 @@ public class Registration {
     }
 
     private boolean sameStudentAs(Registration other) {
-        return studentId().equals(other.studentId());
+        return this.student.getId() == other.student.getId();
     }
 
     private boolean sameCourseAs(Registration other) {
-        return courseId().equals(other.courseId());
+        return this.course.getId() == other.course.getId();
     }
 
-    private String studentId() {
-        return student == null || student.getId() == null ? "" : student.getId();
-    }
-
-    private String courseId() {
-        return course == null || course.getId() == null ? "" : course.getId();
-    }
 }

@@ -25,11 +25,10 @@ public class MongoCourseRepository implements CourseRepository {
     }
 
     @Override
-    public Course save(Course course) {
+    public void save(Course course) {
         courseCollection.insertOne(new Document()
     			.append("id", course.getId())
     			.append("name", course.getName()));
-        return course;
     }
 
     @Override

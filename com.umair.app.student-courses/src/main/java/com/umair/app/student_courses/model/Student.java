@@ -6,6 +6,12 @@ public class Student {
     private final String name;
 
     public Student(String id, String name) {
+    	if (id == null || id == "") {
+            throw new IllegalArgumentException("Student requires an Id");
+        }
+        if (name == null || name == "") {
+            throw new IllegalArgumentException("Student requires a name");
+        }
         this.id = id;
         this.name = name;
     }
