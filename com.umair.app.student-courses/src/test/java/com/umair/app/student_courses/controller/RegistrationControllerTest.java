@@ -90,9 +90,8 @@ public class RegistrationControllerTest {
         when(courseRepository.findById(COURSE_ID)).thenReturn(course);
         when(registrationRepository.exists(STUDENT_ID, COURSE_ID)).thenReturn(true);
 
-        assertThatThrownBy(() -> registrationController.register(STUDENT_ID, COURSE_ID))
-                .isInstanceOf(IllegalStateException.class)
-                .hasMessageContaining("already registered");
+		assertThatThrownBy(() -> registrationController.register(STUDENT_ID, COURSE_ID))
+				.isInstanceOf(IllegalStateException.class).hasMessageContaining("already registered");
 
         verify(registrationRepository, never()).save(any(Registration.class));
     }
