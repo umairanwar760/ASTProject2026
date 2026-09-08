@@ -48,9 +48,7 @@ public class CourseRepositoryTest {
 
 	@After
 	public void tearDown() {
-		if (mongoClient != null) {
-			mongoClient.close();
-		}
+		mongoClient.close();
 	}
 
 	@Test
