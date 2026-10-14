@@ -101,7 +101,7 @@ public class RegistrationRepositoryTest {
 		registrationRepository.save(new Registration(student, course));
 
 		List<Registration> registrations = retrieveAllRegistrations();
-		assertThat(retrieveAllRegistrations()).hasSize(1);
+		assertThat(registrations).hasSize(1);
 		assertThat(registrations.get(0).getStudent().getId()).isEqualTo("s1");
 		assertThat(registrations.get(0).getCourse().getId()).isEqualTo("c1");
 	}
