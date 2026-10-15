@@ -8,18 +8,21 @@ import com.umair.app.student_courses.model.Registration;
 import com.umair.app.student_courses.model.Student;
 import com.umair.app.student_courses.repository.CourseRepository;
 import com.umair.app.student_courses.repository.StudentRepository;
+import com.umair.app.student_courses.view.RegistrationView;
 
 public class RegistrationController {
 
 	private final StudentRepository studentRepository;
 	private final CourseRepository courseRepository;
 	private final TransactionManager transactionManager;
+	private final RegistrationView registrationView;
 
 	public RegistrationController(StudentRepository studentRepository, CourseRepository courseRepository,
-			TransactionManager transactionManager) {
+			TransactionManager transactionManager, RegistrationView registrationView) {
 		this.studentRepository = studentRepository;
 		this.courseRepository = courseRepository;
 		this.transactionManager = transactionManager;
+		this.registrationView = registrationView;
 	}
 
 	public Registration register(String studentId, String courseId) {
