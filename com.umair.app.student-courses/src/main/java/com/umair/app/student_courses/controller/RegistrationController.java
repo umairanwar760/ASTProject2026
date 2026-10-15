@@ -25,24 +25,36 @@ public class RegistrationController {
 		this.registrationView = registrationView;
 	}
 
-	public Registration register(String studentId, String courseId) {
+	public void register(String studentId, String courseId) {
 		Student student = studentRepository.findById(studentId);
-		Course course = courseRepository.findById(courseId);
+        Course course = courseRepository.findById(courseId);
 
-		return transactionManager.doInTransaction(registrationRepository -> {
-			if (registrationRepository.exists(studentId, courseId)) {
-				throw new IllegalStateException("Student is already registered to this course");
-			}
+        if (student == null) {
+            registrationView.registrationFailed("Student does not exist");
+        }
+        if (course == null) {
+            registrationView.registrationFailed("Course does not exist");
+        }
+        try {
+            Registration registration = transactionManager.doInTransaction(registrationRepository -> {
+                if (registrationRepository.exists(studentId, courseId)) {
+                    throw new IllegalStateException("Student is already registered to this course");
+                }
 
-			Registration registration = new Registration(student, course);
-			registrationRepository.save(registration);
-			return registration;
-		});
+                Registration newRegistration = new Registration(student, course);
+                registrationRepository.save(newRegistration);
+                return newRegistration;
+            });
+            registrationView.registrationSucceeded(registration);
+        } catch (IllegalStateException exception) {
+            registrationView.registrationFailed(exception.getMessage());
+        }
 	}
 
-	public List<Registration> findRegistrationsForStudent(String studentId) {
-		return transactionManager
-				.doInTransaction(registrationRepository -> registrationRepository.findByStudentId(studentId));
+	public void findRegistrationsForStudent(String studentId) {
+		List<Registration> registrations = transactionManager.doInTransaction(registrationRepository ->
+        registrationRepository.findByStudentId(studentId));
+		registrationView.showRegistrations(registrations);
 	}
 
 }

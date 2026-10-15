@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.AdditionalAnswers.answer;
 import static org.mockito.Mockito.any;
 import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -25,6 +26,7 @@ import com.umair.app.student_courses.view.RegistrationView;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
+import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
@@ -82,13 +84,36 @@ public class RegistrationControllerTest {
 		when(courseRegistrationRepository.exists(STUDENT_ID, COURSE_ID)).thenReturn(false);
 
 		registrationController.register(STUDENT_ID, COURSE_ID);
-        Registration registration = new Registration(student, course);
-
-		verify(courseRegistrationRepository).save(registration);
+		
+        ArgumentCaptor<Registration> registrationCaptor = ArgumentCaptor.forClass(Registration.class);
+        verify(courseRegistrationRepository).save(registrationCaptor.capture());
+        Registration registration = registrationCaptor.getValue();
+        assertThat(registration.getStudent()).isEqualTo(student);
+        assertThat(registration.getCourse()).isEqualTo(course);        
         verify(registrationView).registrationSucceeded(registration);
-		verify(transactionManager).doInTransaction(any());
+		verify(transactionManager,times(1)).doInTransaction(any());
 	}
 
+	@Test
+	public void testRegisterStudentToCourseWhenStudentDoesNotExist() {
+		when(studentRepository.findById(STUDENT_ID)).thenReturn(null);
+		when(courseRepository.findById(COURSE_ID)).thenReturn(course);
+
+		registrationController.register(STUDENT_ID, COURSE_ID);
+		   
+        verify(registrationView).registrationFailed("Student does not exist");
+		verify(transactionManager,never()).doInTransaction(any());
+	}
+	@Test
+	public void testRegisterStudentToCourseWhenCourseDoesNotExist() {
+		when(studentRepository.findById(STUDENT_ID)).thenReturn(student);
+		when(courseRepository.findById(COURSE_ID)).thenReturn(null);
+
+		registrationController.register(STUDENT_ID, COURSE_ID);
+		   
+        verify(registrationView).registrationFailed("Course does not exist");
+		verify(transactionManager,never()).doInTransaction(any());
+	}
 	@Test
 	public void testRejectDuplicateRegistration() {
 		when(studentRepository.findById(STUDENT_ID)).thenReturn(student);
@@ -109,8 +134,8 @@ public class RegistrationControllerTest {
 
 		registrationController.findRegistrationsForStudent(STUDENT_ID);
 
-		verify(registrationView).showRegistrations(null);
-		verify(transactionManager).doInTransaction(any());
+		verify(registrationView).showRegistrations(Collections.emptyList());
+		verify(transactionManager,times(1)).doInTransaction(any());
 	}
 
 	@Test
@@ -124,6 +149,6 @@ public class RegistrationControllerTest {
 
         List<Registration> registrations = Arrays.asList(first, second);
         verify(registrationView).showRegistrations(registrations);
-        verify(transactionManager).doInTransaction(any());
+        verify(transactionManager,times(1)).doInTransaction(any());
 	}
 }
