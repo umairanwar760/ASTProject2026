@@ -36,7 +36,8 @@ public class RegistrationSwingViewTest extends AssertJSwingJUnitTestCase {
     protected void onSetUp() {
         closeable = MockitoAnnotations.openMocks(this);
         GuiActionRunner.execute(() -> {
-        	registrationView = new RegistrationSwingView(registrationController);
+        	registrationView = new RegistrationSwingView();
+        	registrationView.setRegistrationController(registrationController);
             return registrationView;
         });
         window = new FrameFixture(robot(), registrationView);
@@ -52,11 +53,13 @@ public class RegistrationSwingViewTest extends AssertJSwingJUnitTestCase {
     @Test
     @GUITest
     public void testRegistrationControlsInitialStates() {
+        window.requireTitle("Student Course Registration");
         window.label(JLabelMatcher.withText("Student ID").andShowing());
         window.textBox("studentIdField").requireEnabled();
         window.label(JLabelMatcher.withText("Course ID").andShowing());
         window.textBox("courseIdField").requireEnabled();
         window.button(JButtonMatcher.withText("Register")).requireDisabled();
+        window.button("showRegistrationsButton").requireDisabled();
         window.label("statusLabel").requireText(" ");
     }
 
@@ -143,12 +146,12 @@ public class RegistrationSwingViewTest extends AssertJSwingJUnitTestCase {
         Registration mathematics = new Registration(
                 new Student("s1", "Alice"), new Course("c1", "Mathematics"));
         Registration physics = new Registration(
-                new Student("s2", "Bob"), new Course("c2", "Physics"));
+                new Student("s1", "Alice"), new Course("c2", "Physics"));
 
         GuiActionRunner.execute(() -> registrationView.showRegistrations(Arrays.asList(mathematics, physics)));
 
         assertThat(window.list("registrationsList").contents())
-                .containsExactly("Alice - Mathematics", "Bob - Physics");
+                .containsExactly("Alice - Mathematics", "Alice - Physics");
     }
 
     @Test

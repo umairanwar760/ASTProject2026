@@ -26,17 +26,18 @@ public class RegistrationController {
 	}
 
 	public void register(String studentId, String courseId) {
-		Student student = studentRepository.findById(studentId);
-        Course course = courseRepository.findById(courseId);
-
-        if (student == null) {
-            registrationView.registrationFailed("Student does not exist");
-        }
-        if (course == null) {
-            registrationView.registrationFailed("Course does not exist");
-        }
+		
         try {
             Registration registration = transactionManager.doInTransaction(registrationRepository -> {
+            	Student student = registrationRepository.findStudentById(studentId);
+                Course course = registrationRepository.findCourseById(courseId);
+
+                if (student == null) {
+                    throw new IllegalStateException("Student does not exist");
+                }
+                if (course == null) {
+                    throw new IllegalStateException("Course does not exist");
+                }
                 if (registrationRepository.exists(studentId, courseId)) {
                     throw new IllegalStateException("Student is already registered to this course");
                 }

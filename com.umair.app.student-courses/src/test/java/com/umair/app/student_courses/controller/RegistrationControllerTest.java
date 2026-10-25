@@ -79,8 +79,8 @@ public class RegistrationControllerTest {
 
 	@Test
 	public void testRegisterStudentToCourseWhenNotAlreadyRegistered() {
-		when(studentRepository.findById(STUDENT_ID)).thenReturn(student);
-		when(courseRepository.findById(COURSE_ID)).thenReturn(course);
+		when(courseRegistrationRepository.findStudentById(STUDENT_ID)).thenReturn(student);
+		when(courseRegistrationRepository.findCourseById(COURSE_ID)).thenReturn(course);
 		when(courseRegistrationRepository.exists(STUDENT_ID, COURSE_ID)).thenReturn(false);
 
 		registrationController.register(STUDENT_ID, COURSE_ID);
@@ -96,28 +96,26 @@ public class RegistrationControllerTest {
 
 	@Test
 	public void testRegisterStudentToCourseWhenStudentDoesNotExist() {
-		when(studentRepository.findById(STUDENT_ID)).thenReturn(null);
-		when(courseRepository.findById(COURSE_ID)).thenReturn(course);
+		when(courseRegistrationRepository.findStudentById(STUDENT_ID)).thenReturn(null);
+		when(courseRegistrationRepository.findCourseById(COURSE_ID)).thenReturn(course);
 
 		registrationController.register(STUDENT_ID, COURSE_ID);
 		   
         verify(registrationView).registrationFailed("Student does not exist");
-		verify(transactionManager,never()).doInTransaction(any());
 	}
 	@Test
 	public void testRegisterStudentToCourseWhenCourseDoesNotExist() {
-		when(studentRepository.findById(STUDENT_ID)).thenReturn(student);
-		when(courseRepository.findById(COURSE_ID)).thenReturn(null);
+		when(courseRegistrationRepository.findStudentById(STUDENT_ID)).thenReturn(student);
+		when(courseRegistrationRepository.findCourseById(COURSE_ID)).thenReturn(null);
 
 		registrationController.register(STUDENT_ID, COURSE_ID);
 		   
         verify(registrationView).registrationFailed("Course does not exist");
-		verify(transactionManager,never()).doInTransaction(any());
 	}
 	@Test
 	public void testRejectDuplicateRegistration() {
-		when(studentRepository.findById(STUDENT_ID)).thenReturn(student);
-		when(courseRepository.findById(COURSE_ID)).thenReturn(course);
+		when(courseRegistrationRepository.findStudentById(STUDENT_ID)).thenReturn(student);
+		when(courseRegistrationRepository.findCourseById(COURSE_ID)).thenReturn(course);
 		when(courseRegistrationRepository.exists(STUDENT_ID, COURSE_ID)).thenReturn(true);
 
 		registrationController.register(STUDENT_ID, COURSE_ID);
