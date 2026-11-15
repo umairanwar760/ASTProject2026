@@ -12,15 +12,10 @@ import com.umair.app.student_courses.view.RegistrationView;
 
 public class RegistrationController {
 
-	private final StudentRepository studentRepository;
-	private final CourseRepository courseRepository;
 	private final TransactionManager transactionManager;
 	private final RegistrationView registrationView;
 
-	public RegistrationController(StudentRepository studentRepository, CourseRepository courseRepository,
-			TransactionManager transactionManager, RegistrationView registrationView) {
-		this.studentRepository = studentRepository;
-		this.courseRepository = courseRepository;
+	public RegistrationController(TransactionManager transactionManager, RegistrationView registrationView) {
 		this.transactionManager = transactionManager;
 		this.registrationView = registrationView;
 	}

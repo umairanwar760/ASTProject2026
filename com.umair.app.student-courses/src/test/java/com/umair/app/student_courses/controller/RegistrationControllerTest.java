@@ -41,12 +41,6 @@ public class RegistrationControllerTest {
 	public static final String COURSE_NAME_2 = "Physics";
 
 	@Mock
-	private StudentRepository studentRepository;
-
-	@Mock
-	private CourseRepository courseRepository;
-
-	@Mock
 	private CourseRegistrationRepository courseRegistrationRepository;
 
 	@Mock
@@ -64,7 +58,7 @@ public class RegistrationControllerTest {
 	@Before
 	public void setUp() {
 		closeable = MockitoAnnotations.openMocks(this);
-		registrationController = new RegistrationController(studentRepository, courseRepository, transactionManager, registrationView);
+		registrationController = new RegistrationController(transactionManager, registrationView);
 
 		when(transactionManager.doInTransaction(any()))
 				.thenAnswer(answer((TransactionCode<?> code) -> code.apply(courseRegistrationRepository)));

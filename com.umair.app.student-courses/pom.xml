@@ -25,6 +25,7 @@
 		<testcontainers.version>1.21.4</testcontainers.version>
 		<mongo.version>3.12.14</mongo.version>
 		<logback.version>1.2.13</logback.version>
+		<picocli.version>4.7.6</picocli.version>
 	</properties>
 
 	<dependencies>
@@ -73,6 +74,11 @@
 			<groupId>ch.qos.logback</groupId>
 			<artifactId>logback-classic</artifactId>
 			<version>${logback.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>info.picocli</groupId>
+			<artifactId>picocli</artifactId>
+			<version>${picocli.version}</version>
 		</dependency>
 	</dependencies>
 	<build>
