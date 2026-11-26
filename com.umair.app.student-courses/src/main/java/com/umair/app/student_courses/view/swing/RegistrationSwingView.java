@@ -74,7 +74,7 @@ public class RegistrationSwingView extends JFrame implements RegistrationView {
 	}
 
 	private void buildRegistrationPanel() {
-		setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 		setBounds(100, 100, 535, 358);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(20, 10, 10, 10));
