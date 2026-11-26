@@ -30,7 +30,7 @@ public class MongoTransactionManager implements TransactionManager {
 			session.startTransaction();
 			try {
 				CourseRegistrationRepository sessionRepository = new MongoCourseRegistrationRepository(mongoClient,
-						dbName, courseCollection, studentCollection, registrationCollection);
+						dbName, courseCollection, studentCollection, registrationCollection, session);
 				T result = code.apply(sessionRepository);
 				session.commitTransaction();
 				return result;

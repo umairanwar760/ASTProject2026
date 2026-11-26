@@ -48,7 +48,7 @@ public class RegistrationControllerTest {
 
 	@Mock
 	private RegistrationView registrationView;
-	
+
 	private RegistrationController registrationController;
 
 	private AutoCloseable closeable;
@@ -78,14 +78,14 @@ public class RegistrationControllerTest {
 		when(courseRegistrationRepository.exists(STUDENT_ID, COURSE_ID)).thenReturn(false);
 
 		registrationController.register(STUDENT_ID, COURSE_ID);
-		
-        ArgumentCaptor<Registration> registrationCaptor = ArgumentCaptor.forClass(Registration.class);
-        verify(courseRegistrationRepository).save(registrationCaptor.capture());
-        Registration registration = registrationCaptor.getValue();
-        assertThat(registration.getStudent()).isEqualTo(student);
-        assertThat(registration.getCourse()).isEqualTo(course);        
-        verify(registrationView).registrationSucceeded(registration);
-		verify(transactionManager,times(1)).doInTransaction(any());
+
+		ArgumentCaptor<Registration> registrationCaptor = ArgumentCaptor.forClass(Registration.class);
+		verify(courseRegistrationRepository).save(registrationCaptor.capture());
+		Registration registration = registrationCaptor.getValue();
+		assertThat(registration.getStudent()).isEqualTo(student);
+		assertThat(registration.getCourse()).isEqualTo(course);
+		verify(registrationView).registrationSucceeded(registration);
+		verify(transactionManager, times(1)).doInTransaction(any());
 	}
 
 	@Test
@@ -94,18 +94,20 @@ public class RegistrationControllerTest {
 		when(courseRegistrationRepository.findCourseById(COURSE_ID)).thenReturn(course);
 
 		registrationController.register(STUDENT_ID, COURSE_ID);
-		   
-        verify(registrationView).registrationFailed("Student does not exist");
+
+		verify(registrationView).registrationFailed("Student does not exist");
 	}
+
 	@Test
 	public void testRegisterStudentToCourseWhenCourseDoesNotExist() {
 		when(courseRegistrationRepository.findStudentById(STUDENT_ID)).thenReturn(student);
 		when(courseRegistrationRepository.findCourseById(COURSE_ID)).thenReturn(null);
 
 		registrationController.register(STUDENT_ID, COURSE_ID);
-		   
-        verify(registrationView).registrationFailed("Course does not exist");
+
+		verify(registrationView).registrationFailed("Course does not exist");
 	}
+
 	@Test
 	public void testRejectDuplicateRegistration() {
 		when(courseRegistrationRepository.findStudentById(STUDENT_ID)).thenReturn(student);
@@ -115,7 +117,7 @@ public class RegistrationControllerTest {
 		registrationController.register(STUDENT_ID, COURSE_ID);
 
 		verify(courseRegistrationRepository, never()).save(any(Registration.class));
-        verify(registrationView).registrationFailed("Student is already registered to this course");
+		verify(registrationView).registrationFailed("Student is already registered to this course");
 
 	}
 
@@ -127,7 +129,7 @@ public class RegistrationControllerTest {
 		registrationController.findRegistrationsForStudent(STUDENT_ID);
 
 		verify(registrationView).showRegistrations(Collections.emptyList());
-		verify(transactionManager,times(1)).doInTransaction(any());
+		verify(transactionManager, times(1)).doInTransaction(any());
 	}
 
 	@Test
@@ -139,8 +141,8 @@ public class RegistrationControllerTest {
 
 		registrationController.findRegistrationsForStudent(STUDENT_ID);
 
-        List<Registration> registrations = Arrays.asList(first, second);
-        verify(registrationView).showRegistrations(registrations);
-        verify(transactionManager,times(1)).doInTransaction(any());
+		List<Registration> registrations = Arrays.asList(first, second);
+		verify(registrationView).showRegistrations(registrations);
+		verify(transactionManager, times(1)).doInTransaction(any());
 	}
 }

@@ -3,6 +3,7 @@ package com.umair.app.student_courses.repository.mongo;
 import java.util.List;
 
 import com.mongodb.MongoClient;
+import com.mongodb.client.ClientSession;
 import com.umair.app.student_courses.model.Course;
 import com.umair.app.student_courses.model.Registration;
 import com.umair.app.student_courses.model.Student;
@@ -15,12 +16,13 @@ public class MongoCourseRegistrationRepository implements CourseRegistrationRepo
 	private final MongoRegistrationRepository registrationRepository;
 
 	public MongoCourseRegistrationRepository(MongoClient mongoClient, String dbName, String courseCollectionName,
-			String studentCollectionName, String registrationCollectionName) {
-		this.courseRepository = new MongoCourseRepository(mongoClient, dbName, courseCollectionName);
-		this.studentRepository = new MongoStudentRepository(mongoClient, dbName, studentCollectionName);
-		this.registrationRepository = new MongoRegistrationRepository(mongoClient, dbName, registrationCollectionName);
+			String studentCollectionName, String registrationCollectionName,ClientSession session) {
+		this.courseRepository = new MongoCourseRepository(mongoClient, dbName, courseCollectionName, session);
+		this.studentRepository = new MongoStudentRepository(mongoClient, dbName, studentCollectionName, session);
+		this.registrationRepository = new MongoRegistrationRepository(mongoClient, dbName, registrationCollectionName, session);
 
 	}
+
 
 	@Override
 	public boolean exists(String studentId, String courseId) {
