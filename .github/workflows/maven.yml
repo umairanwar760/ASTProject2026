@@ -17,5 +17,5 @@ jobs:
           distribution: 'temurin'
 
       - name: Build with Maven
-        run: mvn -f com.umair.app.student-courses/pom.xml clean verify
+        run: xvfb-run mvn verify
   
