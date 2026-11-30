@@ -9,6 +9,8 @@ jobs:
       matrix:
         include:
         - java: 8
+          additional-maven-args: "coveralls:report"
+        - java: 17
           additional-maven-args: "-DskipCoverage"
     steps:
     - uses: actions/checkout@v2
@@ -26,3 +28,5 @@ jobs:
     - name: Build with Maven
       run: xvfb-run mvn verify ${{matrix.additional-maven-args}}
       working-directory: com.umair.app.student-courses
+      env:
+        COVERALLS_REPO_TOKEN: ${{ secrets.COVERALLS_TOKEN }}
