@@ -26,7 +26,6 @@
 		<mongo.version>3.12.14</mongo.version>
 		<logback.version>1.2.13</logback.version>
 		<picocli.version>4.7.6</picocli.version>
-		<coveralls.version>4.5.0-M6</coveralls.version>
 	</properties>
 
 	<dependencies>
@@ -155,14 +154,6 @@
 							<exclude>**/*IT.java</exclude>
 							<exclude>**/*E2E.java</exclude>
 						</excludes>
-					</configuration>
-				</plugin>
-				<plugin>
-					<groupId>com.github.hazendaz.maven</groupId>
-					<artifactId>coveralls-maven-plugin</artifactId>
-					<version>${coveralls.version}</version>
-					<configuration>
-						<repoToken>${env.COVERALLS_REPO_TOKEN}</repoToken>
 					</configuration>
 				</plugin>
 			</plugins>
