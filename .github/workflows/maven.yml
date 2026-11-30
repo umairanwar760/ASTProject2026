@@ -7,9 +7,9 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-      include:
-         - java: 8
-           additional-maven-args: "-DskipCoverage"
+        include:
+        - java: 8
+          additional-maven-args: "-DskipCoverage"
     steps:
     - uses: actions/checkout@v2
     - name: Set up JDK ${{matrix.java}}
