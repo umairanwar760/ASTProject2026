@@ -12,7 +12,7 @@ jobs:
           additional-maven-args: "-Pcoveralls"
         - java: 17
           additional-maven-args: >
-              sonar:sonar 
+              org.sonarsource.scanner.maven:sonar-maven-plugin:5.9.0.7382:sonar
               -Dsonar.organization=umairanwar760
               -Dsonar.projectKey=umairanwar760_ASTProject2026
               -Dsonar.host.url=https://sonarcloud.io
